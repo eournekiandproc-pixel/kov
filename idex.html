@@ -1,0 +1,245 @@
+
+
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaqoFarm | Մեր կանաչ աշխարհը</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+    <a href="#home" class="logo">🌿 SaqoFarm</a>
+
+    <nav id="nav">
+        <a href="#home">Գլխավոր</a>
+        <a href="#animals">Կենդանիներ</a>
+        <a href="#about">Մեր մասին</a>
+        <a href="#shop">Խանութ</a>
+        <a href="#contact">Կապ</a>
+    </nav>
+
+    <div class="header-actions">
+        <button onclick="toggleTheme()" id="themeButton">🌙</button>
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    </div>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <span class="tag">ԲՆԱԿԱՆՈՒԹՅՈՒՆ • ՈՐԱԿ • ՍԵՐ</span>
+        <h1>Բարի գալուստ<br><span>SaqoFarm</span></h1>
+        <p>Մեր ֆերման՝ բնության և գյուղատնտեսության գեղեցիկ աշխարհը։</p>
+        <div class="hero-buttons">
+            <a href="#animals" class="btn">Բացահայտել →</a>
+            <a href="#about" class="btn btn-outline">Մեր մասին</a>
+        </div>
+        <div id="greeting"></div>
+        <div id="clock"></div>
+    </div>
+</section>
+
+<section class="stats">
+    <div class="stat">
+        <h2 id="animalTotal">0</h2>
+        <p>Կենդանիների տեսակ</p>
+    </div>
+    <div class="stat">
+        <h2 id="productTotal">0</h2>
+        <p>Ապրանքներ</p>
+    </div>
+    <div class="stat">
+        <h2>100%</h2>
+        <p>Սեր բնության հանդեպ</p>
+    </div>
+    <div class="stat">
+        <h2>2026</h2>
+        <p>Մեր պատմությունը</p>
+    </div>
+</section>
+
+<section class="animals section" id="animals">
+    <div class="section-heading">
+        <span>ՄԵՐ ՖԵՐՄԱՆ</span>
+        <h2>Ծանոթացիր մեր կենդանիներին</h2>
+        <p>Մեր ֆերմայի փոքրիկ և մեծ բնակիչները։</p>
+    </div>
+
+    <div class="search-box">
+        <input type="text" id="animalSearch"
+        placeholder="🔍 Որոնել կենդանի..." oninput="searchAnimals()">
+        <p id="animalCount"></p>
+    </div>
+
+    <div class="animal-container">
+
+        <div class="animal-card" data-name="կով կովեր">
+            <img src="https://images.unsplash.com/photo-1527153857715-3908f2bae5e8?w=700" alt="Կով">
+            <div class="card-content">
+                <span class="animal-label">Կաթնամթերք</span>
+                <h3>🐄 Կովեր</h3>
+                <p>Կովերը ֆերմայի կարևոր կենդանիներից են։ Նրանք ապահովում են կաթով։</p>
+                <button onclick="showInfo('Կովերը տալիս են կաթ, որից պատրաստում են պանիր, մածուն և կարագ։')">Իմանալ ավելին →</button>
+            </div>
+        </div>
+
+        <div class="animal-card" data-name="ցուլ ցլեր">
+            <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?w=700" alt="Ցուլ">
+            <div class="card-content">
+                <span class="animal-label">Անասնապահություն</span>
+                <h3>🐂 Ցլեր</h3>
+                <p>Ցլերը խոշոր և ուժեղ ընտանի կենդանիներ են։</p>
+                <button onclick="showInfo('Ցլերը խոշոր եղջերավոր անասուններ են։')">Իմանալ ավելին →</button>
+            </div>
+        </div>
+
+        <div class="animal-card" data-name="ոչխար ոչխարներ">
+            <img src="https://images.unsplash.com/photo-1484557985045-edf25e08da73?w=700" alt="Ոչխար">
+            <div class="card-content">
+                <span class="animal-label">Բուրդ և կաթ</span>
+                <h3>🐑 Ոչխարներ</h3>
+                <p>Ոչխարները պահվում են բրդի, կաթի և մսի համար։</p>
+                <button onclick="showInfo('Ոչխարի բուրդն օգտագործվում է հագուստ և գործվածքներ պատրաստելու համար։')">Իմանալ ավելին →</button>
+            </div>
+        </div>
+
+        <div class="animal-card" data-name="խոզ խոզեր">
+            <img src="https://images.unsplash.com/photo-1516467508483-a7212febe31a?w=700" alt="Խոզ">
+            <div class="card-content">
+                <span class="animal-label">Ֆերմայի բնակիչ</span>
+                <h3>🐖 Խոզեր</h3>
+                <p>Խոզաբուծությունը գյուղատնտեսության կարևոր ճյուղերից է։</p>
+                <button onclick="showInfo('Խոզերը ընտանի կենդանիներ են, որոնք բուծվում են հիմնականում մսի համար։')">Իմանալ ավելին →</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="about section" id="about">
+    <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1000" alt="Գյուղատնտեսական դաշտ">
+    </div>
+    <div class="about-content">
+        <span>ՄԵՐ ՊԱՏՄՈՒԹՅՈՒՆԸ</span>
+        <h2>Գյուղատնտեսությունը կյանքի հիմքն է</h2>
+        <p>Գյուղատնտեսությունը մարդկության զարգացման կարևորագույն ոլորտներից է։ Այն ապահովում է մարդկանց սննդով, զարգացնում գյուղերը և ստեղծում աշխատանքային հնարավորություններ։</p>
+        <p>SaqoFarm-ը ստեղծված է գյուղատնտեսության, կենդանիների և բնության գեղեցկությունը ներկայացնելու համար։</p>
+        <a href="#contact" class="btn">Կապ հաստատել →</a>
+    </div>
+</section>
+
+<section class="shop section" id="shop">
+    <div class="section-heading">
+        <span>ՄԵՐ ԱՊՐԱՆՔՆԵՐԸ</span>
+        <h2>Ֆերմայի փոքրիկ խանութը</h2>
+        <p>Ծանոթացիր գյուղատնտեսական արտադրանքին։</p>
+    </div>
+
+    <div class="shop-grid">
+        <div class="product">
+            <div class="product-icon">🥛</div>
+            <h3>Թարմ կաթ</h3>
+            <p>Բնական կաթնամթերք</p>
+            <strong>120 ֏</strong>
+            <button onclick="addToCart('Թարմ կաթ',120)">Ավելացնել զամբյուղ</button>
+        </div>
+
+        <div class="product">
+            <div class="product-icon">🧀</div>
+            <h3>Գյուղական պանիր</h3>
+            <p>Ավանդական արտադրանք</p>
+            <strong>2500 ֏</strong>
+            <button onclick="addToCart('Գյուղական պանիր',2500)">Ավելացնել զամբյուղ</button>
+        </div>
+
+        <div class="product">
+            <div class="product-icon">🍯</div>
+            <h3>Բնական մեղր</h3>
+            <p>Մեղվաբուծական արտադրանք</p>
+            <strong>1200 ֏</strong>
+            <button onclick="addToCart('Բնական մեղր',1200)">Ավելացնել զամբյուղ</button>
+        </div>
+
+        <div class="product">
+            <div class="product-icon">🥚</div>
+            <h3>Թարմ ձու</h3>
+            <p>Ֆերմայի արտադրանք</p>
+            <strong>90 ֏</strong>
+            <button onclick="addToCart('Թարմ ձու',90)">Ավելացնել զամբյուղ</button>
+        </div>
+    </div>
+
+    <div class="cart">
+        <h2>🛒 Իմ զամբյուղը</h2>
+        <div id="cartItems">Զամբյուղը դատարկ է։</div>
+        <h3 id="cartTotal">Ընդամենը՝ 0 ֏</h3>
+        <button onclick="clearCart()" class="clear-btn">Մաքրել զամբյուղը</button>
+    </div>
+</section>
+
+<section class="contact section" id="contact">
+    <div class="section-heading">
+        <span>ՄԻԱՍԻՆ ԱՇԽԱՏԵՆՔ</span>
+        <h2>Կապ մեզ հետ</h2>
+        <p>Ունե՞ս հարց կամ առաջարկ։ Գրիր մեզ։</p>
+    </div>
+
+<form id="contactForm" class="contact-form">
+
+            <h2>Ուղարկիր հաղորդագրություն</h2>
+
+            <div class="input-group">
+                <label for="name">Անուն</label>
+                <input type="text" id="name"
+                placeholder="Մուտքագրիր անունդ" required>
+            </div>
+
+            <div class="input-group">
+                <label for="email">Էլեկտրոնային փոստ</label>
+                <input type="email" id="email"
+                placeholder="example@gmail.com" required>
+            </div>
+
+            <div class="input-group">
+                <label for="subject">Թեմա</label>
+                <select id="subject" required>
+                    <option value="">Ընտրիր թեման</option>
+                    <option>Կենդանիների մասին հարց</option>
+                    <option>Ապրանքների պատվեր</option>
+                    <option>Համագործակցություն</option>
+                    <option>Այլ հարց</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="message">Հաղորդագրություն</label>
+                <textarea id="message"
+                placeholder="Գրիր քո հաղորդագրությունը..."
+                required></textarea>
+            </div>
+
+            <button type="submit" class="send-btn">
+                Ուղարկել հաղորդագրությունը →
+            </button>
+
+            <p id="result"></p>
+
+        </form>
+</section>
+
+<footer>
+    <div class="footer-logo">🌿 SaqoFarm</div>
+    <p>Բնություն, գյուղատնտեսություն և սեր։</p>
+    <p>© 2026 SaqoFarm | Բոլոր իրավունքները պաշտպանված են։</p>
+</footer>
+
+<button id="topButton" onclick="scrollToTop()">↑</button>
+
+<script src="script.js"></script>
+</body>
+</html>
